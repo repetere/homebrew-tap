@@ -1,0 +1,11 @@
+{
+    "version": "1.40.0",
+    "description": "GPDoc document tools and terminal editor",
+    "homepage": "https://gpdoc.io/cli",
+    "license": "MIT",
+    "url": "https://github.com/repetere/homebrew-tap/releases/download/gpdoc-cli-v1.40.0/gpdoc-cli-1.40.0-runtime.zip",
+    "hash": "60ba1711f26e182b5460ac1ec3501db085f726ce38f229633b003193fee628c1",
+    "extract_dir": "gpdoc-runtime",
+    "depends": "main/nodejs-lts",
+    "bin": "gpdoc.cmd"
+}

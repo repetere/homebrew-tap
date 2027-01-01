@@ -3,15 +3,20 @@
 class Gpdoc < Formula
   desc "GPDoc command-line document tools and terminal editor"
   homepage "https://gpdoc.io/cli"
-  url "https://registry.npmjs.org/@gpdoc/cli/-/cli-1.32.0.tgz"
-  version "1.32.0"
-  sha256 "b17811536bccb2fb1ff7351120c46ab7e0b54123088df0a72f90ba466a2c36b7"
+  url "https://registry.npmjs.org/@gpdoc/cli/-/cli-1.40.0.tgz"
+  version "1.40.0"
+  sha256 "6cfad336e02ee7969695618e380c6795751c1dfec0d450d1cbebe9336a0967f0"
+  license "MIT"
 
-  depends_on "node"
+  if OS.mac? && Hardware::CPU.intel?
+    depends_on "repetere/tap/gpdoc-node"
+  else
+    depends_on "node"
+  end
 
   resource "dependency-0" do
-    url "https://registry.npmjs.org/@gpdoc/filekit/-/filekit-1.32.0.tgz"
-    sha256 "ea980845d420409354bede18dc876f8977028c3e3b43b47c6afce2eb5f6a913b"
+    url "https://registry.npmjs.org/@gpdoc/filekit/-/filekit-1.40.0.tgz"
+    sha256 "92b16bb4b40375a0500316045aa97d2f06092b8114766e3b2ceada9b4e23e46c"
   end
 
   resource "dependency-1" do
@@ -20,8 +25,8 @@ class Gpdoc < Formula
   end
 
   resource "dependency-2" do
-    url "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz"
-    sha256 "38c2cd824402407b43153c782274aec2ea83ea688e4aa0b743c5f2c305857d92"
+    url "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz"
+    sha256 "fb742a2bbbd6a68afe814a60ae109e18433e2fee4a6a4980f3dec0141306c952"
   end
 
   resource "dependency-3" do
@@ -35,8 +40,8 @@ class Gpdoc < Formula
   end
 
   resource "dependency-5" do
-    url "https://registry.npmjs.org/lib0/-/lib0-0.2.119.tgz"
-    sha256 "af518712f438583aa2863c21f6cf4ec655a520e7c9d7a0c95376244aeb870128"
+    url "https://registry.npmjs.org/lib0/-/lib0-0.2.121.tgz"
+    sha256 "6a6e81728574b5e2aff22b4806d73a27766086d35147aea2e95f96c0125213f3"
   end
 
   resource "dependency-6" do
@@ -45,8 +50,8 @@ class Gpdoc < Formula
   end
 
   resource "dependency-7" do
-    url "https://registry.npmjs.org/ws/-/ws-8.22.0.tgz"
-    sha256 "ca9b3798b2e11ce8fac6713f50ef0501aa12b09b330623c1dc409dff94e7abc8"
+    url "https://registry.npmjs.org/ws/-/ws-8.23.4.tgz"
+    sha256 "59990f8b4b3109a7ad3ce00796bf5bfc59a87e2897e9d104b799e0517339ac76"
   end
 
   resource "dependency-8" do
@@ -60,7 +65,9 @@ class Gpdoc < Formula
   end
 
   def install
-    system Formula["node"].opt_bin/"node", "-e", "if (Number(process.versions.node.split('.')[0]) < 20) process.exit(1)"
+    runtime = OS.mac? && Hardware::CPU.intel? ? "repetere/tap/gpdoc-node" : "node"
+    node = Formula[runtime].opt_bin/"node"
+    system node, "-e", "if (Number(process.versions.node.split('.')[0]) < 20) process.exit(1)"
     (libexec/"node_modules/@gpdoc/cli").install buildpath.children
     (libexec/"node_modules/@gpdoc/filekit").install resource("dependency-0")
     (libexec/"node_modules/argparse").install resource("dependency-1")
@@ -74,7 +81,7 @@ class Gpdoc < Formula
     (libexec/"node_modules/yjs").install resource("dependency-9")
     (bin/"gpdoc").write <<~SH
       #!/bin/sh
-      exec "#{Formula["node"].opt_bin}/node" "#{libexec}/node_modules/@gpdoc/cli/bin/gpdoc.js" "$@"
+      exec "#{node}" "#{libexec}/node_modules/@gpdoc/cli/bin/gpdoc.js" "$@"
     SH
     (bin/"gpdoc").chmod 0555
   end
